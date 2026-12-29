@@ -707,13 +707,12 @@ public class TreeTui extends ToolPanel {
         if (col < 0) {
             model = fullModel.filterByScope(scope);
         } else {
-            Function<DependencyTreeModel.TreeNode, String> extractor =
-                    switch (col) {
-                        case COL_GA -> n -> n.groupId + ":" + n.artifactId;
-                        case COL_VERSION -> n -> n.version;
-                        case COL_SCOPE -> n -> n.scope;
-                        default -> n -> "";
-                    };
+            Function<DependencyTreeModel.TreeNode, String> extractor = switch (col) {
+                case COL_GA -> n -> n.groupId + ":" + n.artifactId;
+                case COL_VERSION -> n -> n.version;
+                case COL_SCOPE -> n -> n.scope;
+                default -> n -> "";
+            };
             Comparator<DependencyTreeModel.TreeNode> cmp =
                     Comparator.comparing(extractor, String.CASE_INSENSITIVE_ORDER);
             if (!sortState.ascending()) {

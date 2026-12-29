@@ -1525,13 +1525,12 @@ public class DependenciesTui extends ToolPanel {
     }
 
     private void renderTable(Frame frame, Rect area) {
-        String title =
-                switch (view) {
-                    case DECLARED, UNUSED_DECLARED -> " Declared Dependencies (" + declared.size() + ") ";
-                    case TRANSITIVE, USED_TRANSITIVE -> " Transitive Dependencies (" + transitive.size() + ") ";
-                    case UNDETERMINED -> " Undetermined Dependencies (" + undetermined.size() + ") ";
-                    default -> " Dependencies ";
-                };
+        String title = switch (view) {
+            case DECLARED, UNUSED_DECLARED -> " Declared Dependencies (" + declared.size() + ") ";
+            case TRANSITIVE, USED_TRANSITIVE -> " Transitive Dependencies (" + transitive.size() + ") ";
+            case UNDETERMINED -> " Undetermined Dependencies (" + undetermined.size() + ") ";
+            default -> " Dependencies ";
+        };
         renderTable(frame, area, Title.from(title));
     }
 
@@ -1710,13 +1709,12 @@ public class DependenciesTui extends ToolPanel {
                 usageText =
                         dep.declared ? "Not directly referenced (may be safe to remove)" : "Not directly referenced";
             }
-            Color usageColor =
-                    switch (dep.usageStatus) {
-                        case USED -> dep.declared ? theme.usageUsedColor() : theme.usageIssueColor();
-                        case USED_IN_TEST -> dep.declared ? theme.usageUndeterminedColor() : theme.usageIssueColor();
-                        case UNUSED -> dep.declared ? theme.usageIssueColor() : theme.usageUsedColor();
-                        case UNDETERMINED -> theme.usageUndeterminedColor();
-                    };
+            Color usageColor = switch (dep.usageStatus) {
+                case USED -> dep.declared ? theme.usageUsedColor() : theme.usageIssueColor();
+                case USED_IN_TEST -> dep.declared ? theme.usageUndeterminedColor() : theme.usageIssueColor();
+                case UNUSED -> dep.declared ? theme.usageIssueColor() : theme.usageUsedColor();
+                case UNDETERMINED -> theme.usageUndeterminedColor();
+            };
             spans.add(Span.raw(usageText).fg(usageColor));
         }
 

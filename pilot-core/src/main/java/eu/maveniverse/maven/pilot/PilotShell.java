@@ -261,12 +261,11 @@ public class PilotShell {
         if (currentTreeCols >= 0) {
             int fullWidth = 120;
             int narrowWidth = 30;
-            int target =
-                    switch (targetTreeWidth) {
-                        case FULL -> fullWidth;
-                        case NARROW -> narrowWidth;
-                        case HIDDEN -> 0;
-                    };
+            int target = switch (targetTreeWidth) {
+                case FULL -> fullWidth;
+                case NARROW -> narrowWidth;
+                case HIDDEN -> 0;
+            };
             if (currentTreeCols != target) return true;
         }
         // Help overlay animating
@@ -977,12 +976,11 @@ public class PilotShell {
         int fullWidth = Math.min(120, terminalWidth / 2);
         int narrowWidth = Math.min(30, terminalWidth / 3);
 
-        int target =
-                switch (targetTreeWidth) {
-                    case FULL -> fullWidth;
-                    case NARROW -> narrowWidth;
-                    case HIDDEN -> 0;
-                };
+        int target = switch (targetTreeWidth) {
+            case FULL -> fullWidth;
+            case NARROW -> narrowWidth;
+            case HIDDEN -> 0;
+        };
 
         // First render: jump to target immediately
         if (currentTreeCols < 0) {

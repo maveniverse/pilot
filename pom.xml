@@ -23,7 +23,7 @@ under the License.
   <parent>
     <groupId>eu.maveniverse.maven.parent</groupId>
     <artifactId>parent</artifactId>
-    <version>64</version>
+    <version>66</version>
   </parent>
 
   <groupId>eu.maveniverse.maven.pilot</groupId>
@@ -59,9 +59,9 @@ under the License.
     <maven.compiler.release>17</maven.compiler.release>
     <mavenVersion>3.9.16</mavenVersion>
     <maven4Version>4.0.0-rc-7</maven4Version>
-    <tamboui.version>0.5.0</tamboui.version>
-    <domtrip.version>1.8.0</domtrip.version>
-    <jline.version>4.4.6</jline.version>
+    <tamboui.version>0.7.0</tamboui.version>
+    <domtrip.version>1.9.1</domtrip.version>
+    <jline.version>4.7.1</jline.version>
 
     <!-- SonarCloud -->
     <sonar.projectKey>maveniverse_pilot</sonar.projectKey>
@@ -129,7 +129,7 @@ under the License.
       <dependency>
         <groupId>org.ow2.asm</groupId>
         <artifactId>asm</artifactId>
-        <version>9.10.1</version>
+        <version>9.11.1</version>
       </dependency>
 
       <!-- JSON -->
@@ -236,7 +236,7 @@ under the License.
       <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
-        <version>0.8.15</version>
+        <version>0.8.16</version>
         <executions>
           <execution>
             <goals>

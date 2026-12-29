@@ -293,13 +293,12 @@ public class PluginsTui extends ToolPanel {
         updates.clear();
         for (PluginEntry entry : all) {
             if (!entry.hasUpdate()) continue;
-            boolean show =
-                    switch (filter) {
-                        case ALL -> true;
-                        case PATCH -> entry.updateType == VersionComparator.UpdateType.PATCH;
-                        case MINOR -> entry.updateType == VersionComparator.UpdateType.MINOR;
-                        case MAJOR -> entry.updateType == VersionComparator.UpdateType.MAJOR;
-                    };
+            boolean show = switch (filter) {
+                case ALL -> true;
+                case PATCH -> entry.updateType == VersionComparator.UpdateType.PATCH;
+                case MINOR -> entry.updateType == VersionComparator.UpdateType.MINOR;
+                case MAJOR -> entry.updateType == VersionComparator.UpdateType.MAJOR;
+            };
             if (show) {
                 updates.add(entry);
             }
@@ -733,12 +732,11 @@ public class PluginsTui extends ToolPanel {
     }
 
     private void renderEmptyPlaceholder(Frame frame, Rect area) {
-        String msg =
-                switch (view) {
-                    case PLUGINS -> "No plugins declared";
-                    case MANAGED -> "No managed plugins";
-                    case UPDATES -> loading ? CHECKING_VERSIONS : "No plugin updates available";
-                };
+        String msg = switch (view) {
+            case PLUGINS -> "No plugins declared";
+            case MANAGED -> "No managed plugins";
+            case UPDATES -> loading ? CHECKING_VERSIONS : "No plugin updates available";
+        };
         Block block = Block.builder()
                 .borderType(BorderType.ROUNDED)
                 .borderStyle(borderStyle())
