@@ -460,13 +460,12 @@ public class UpdatesTui extends ToolPanel {
 
     private void addUngroupedRows() {
         for (var dep : reactorResult.ungroupedDependencies) {
-            boolean show =
-                    switch (filter) {
-                        case ALL -> dep.hasUpdate();
-                        case PATCH -> dep.updateType == VersionComparator.UpdateType.PATCH;
-                        case MINOR -> dep.updateType == VersionComparator.UpdateType.MINOR;
-                        case MAJOR -> dep.updateType == VersionComparator.UpdateType.MAJOR;
-                    };
+            boolean show = switch (filter) {
+                case ALL -> dep.hasUpdate();
+                case PATCH -> dep.updateType == VersionComparator.UpdateType.PATCH;
+                case MINOR -> dep.updateType == VersionComparator.UpdateType.MINOR;
+                case MAJOR -> dep.updateType == VersionComparator.UpdateType.MAJOR;
+            };
             if (show) {
                 displayRows.add(ReactorRow.dep(dep));
             }

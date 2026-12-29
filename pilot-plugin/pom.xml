@@ -37,6 +37,10 @@ under the License.
     <maven>3.6.3</maven>
   </prerequisites>
 
+  <properties>
+    <mavenResolverVersion>1.9.27</mavenResolverVersion>
+  </properties>
+
   <dependencies>
     <dependency>
       <groupId>eu.maveniverse.maven.pilot</groupId>
@@ -79,19 +83,19 @@ under the License.
     <dependency>
       <groupId>org.apache.maven.resolver</groupId>
       <artifactId>maven-resolver-connector-basic</artifactId>
-      <version>2.0.23</version>
+      <version>${mavenResolverVersion}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.apache.maven.resolver</groupId>
       <artifactId>maven-resolver-transport-http</artifactId>
-      <version>1.9.27</version>
+      <version>${mavenResolverVersion}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.apache.maven.resolver</groupId>
       <artifactId>maven-resolver-transport-file</artifactId>
-      <version>2.0.24</version>
+      <version>${mavenResolverVersion}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>

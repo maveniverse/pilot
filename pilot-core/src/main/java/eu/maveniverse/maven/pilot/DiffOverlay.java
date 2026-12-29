@@ -104,12 +104,11 @@ class DiffOverlay {
         for (TreeDiff.DiffEntry entry : entries) {
             String indent = "  ".repeat(entry.depth());
             String line = indent + entry.gav();
-            UnifiedDiff.Type type =
-                    switch (entry.side()) {
-                        case LEFT -> UnifiedDiff.Type.REMOVED;
-                        case RIGHT -> UnifiedDiff.Type.ADDED;
-                        case SAME -> UnifiedDiff.Type.CONTEXT;
-                    };
+            UnifiedDiff.Type type = switch (entry.side()) {
+                case LEFT -> UnifiedDiff.Type.REMOVED;
+                case RIGHT -> UnifiedDiff.Type.ADDED;
+                case SAME -> UnifiedDiff.Type.CONTEXT;
+            };
             result.add(new UnifiedDiff.DiffLine(type, line));
         }
         lines = result;

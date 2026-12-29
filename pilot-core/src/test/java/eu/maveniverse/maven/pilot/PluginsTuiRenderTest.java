@@ -28,7 +28,6 @@ import dev.tamboui.tui.event.TickEvent;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Duration;
 import java.util.List;
 import java.util.Properties;
 import org.junit.jupiter.api.Test;
@@ -516,7 +515,7 @@ class PluginsTuiRenderTest {
         PluginsTui tui = createTui(project, List.of(project));
         tui.loading = false;
 
-        TickEvent tick = TickEvent.of(1, Duration.ofMillis(20));
+        TickEvent tick = TickEvent.of(1);
         // needsTickRedraw() returns false when not loading and not datesLoading
         boolean result = tui.handleEvent(tick, null);
         assertThat(result).isFalse();
@@ -535,7 +534,7 @@ class PluginsTuiRenderTest {
         PluginsTui tui = createTui(project, List.of(project));
         // loading is true by default
 
-        TickEvent tick = TickEvent.of(1, Duration.ofMillis(20));
+        TickEvent tick = TickEvent.of(1);
         boolean result = tui.handleEvent(tick, null);
         assertThat(result).isTrue();
     }
